@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Theme - Default */
+  --background: #ffffff;
+  --foreground: #000000;
+
+  /* Color Palette */
+  --color-primary: #000000;           /* Main text, headings */
+  --color-secondary: #424242;         /* Secondary text */
+  --color-tertiary: #757575;          /* Tertiary text, labels */
+  --color-hover: #212121;             /* Hover states */
+  --color-border: #e5e7eb;            /* Light borders */
+  --color-border-light: #f3f4f6;      /* Very light borders */
+  --color-background: #ffffff;        /* Page background */
+  --color-surface: #f9fafb;           /* Card/Surface background */
+
+  /* Typography Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-newsreader);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  overflow: hidden;
+  height: 100vh;
+  overscroll-behavior: none;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  cursor: none !important;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  overscroll-behavior: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-family: var(--font-newsreader);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: none !important;
+}
+
+/* Disable all selection */
+* {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  cursor: none !important;
+}
+
+/* Link Base Styling */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-hover);
+}
+
+/* Hide scrollbar for Webkit browsers (Chrome, Safari) */
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
+/* Modal hero animation — backdrop fade-in */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity var(--backdrop-fade-duration, 300ms) ease-out;
+}
+.modal-backdrop.is-visible {
+  opacity: 1;
+}
+
+/* Modal hero animation — content fade-in with delay */
+.modal-content {
+  opacity: 0;
+  transition: opacity 300ms ease-out 150ms;
+}
+.modal-content.is-visible {
+  opacity: 1;
+}

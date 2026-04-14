@@ -1,0 +1,226 @@
+/**
+ * Carousel Styles - Reconstructed pattern from mikematas.com
+ *
+ * Key principles:
+ * - Transform-based positioning (GPU-composited)
+ * - will-change: transform for layer promotion
+ * - overflow: hidden for clipping
+ * - touch-action: none for full pointer control
+ */
+
+/* ============================================================
+   Container - Clip viewport
+   ============================================================ */
+
+.carousel-container {
+  /* Establish clip boundary */
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  /* Hand all touch/pointer events to JavaScript */
+  touch-action: none;
+
+  /* Visual feedback for draggable element */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.carousel-container:active {
+  cursor: grabbing;
+}
+
+/* ============================================================
+   Track - Animated flex row
+   ============================================================ */
+
+.carousel-track {
+  /* Layout */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-width: min-content;
+
+  /* Transform-based animation (GPU composited) */
+  transform: translate3d(0, 0, 0);
+  /* Explicitly promote to own composite layer */
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+
+  /* Prevent any text selection during drag */
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* Prevent browser from saving position when dragging */
+  -webkit-user-drag: none;
+
+  /* Layout properties */
+  height: 100%;
+  gap: var(--carousel-gap, 2rem);
+  padding-left: var(--carousel-padding-left, 2rem);
+  padding-right: var(--carousel-padding-right, 2rem);
+  padding-bottom: var(--carousel-padding-bottom, 1rem);
+}
+
+/* ============================================================
+   Track Items - Individual carousel slides
+   ============================================================ */
+
+.carousel-item {
+  /* Prevent flex from shrinking items */
+  flex-shrink: 0;
+  flex-grow: 0;
+
+  /* Size constraints */
+  width: var(--carousel-item-width, auto);
+  height: 100%;
+
+  /* Clip content */
+  overflow: hidden;
+
+  /* Optional: subtle transitions for non-drag states */
+  transition: opacity 300ms ease-out, filter 300ms ease-out;
+
+  /* Prevent image drag */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-item img {
+  /* Make images non-draggable */
+  pointer-events: auto;
+  -webkit-user-drag: none;
+  user-select: none;
+
+  /* Prevent context menu on long-press */
+  -webkit-touch-callout: none;
+}
+
+/* ============================================================
+   Responsive Gaps (Tailwind-compatible)
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .carousel-track {
+    --carousel-gap: 2rem; /* sm:gap-8 */
+    --carousel-padding-left: 2rem; /* sm:pl-8 */
+    --carousel-padding-right: 2rem;
+  }
+}
+
+@media (min-width: 641px) {
+  .carousel-track {
+    --carousel-gap: 5rem; /* sm:gap-20 */
+    --carousel-padding-left: 15rem; /* sm:pl-60 */
+    --carousel-padding-right: 5rem;
+  }
+}
+
+/* ============================================================
+   Optional: Loading states and animations
+   ============================================================ */
+
+.carousel-item--loading {
+  opacity: 0.5;
+  filter: blur(4px);
+}
+
+.carousel-item--loaded {
+  animation: fadeInScale 300ms ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================================
+   Dragging state - Optional visual feedback
+   ============================================================ */
+
+.carousel-container.is-dragging {
+  cursor: grabbing;
+}
+
+.carousel-container.is-dragging .carousel-item {
+  /* Prevent hover effects during drag */
+  pointer-events: none;
+}
+
+/* ============================================================
+   Accessibility - Reduce motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    will-change: auto;
+  }
+
+  .carousel-item {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Print styles
+   ============================================================ */
+
+@media print {
+  .carousel-container {
+    overflow: visible;
+  }
+
+  .carousel-track {
+    transform: none !important;
+    display: block;
+  }
+}
+
+/* ============================================================
+   Debug styles (optional, for development)
+   ============================================================ */
+
+.carousel-container.debug {
+  border: 2px dashed red;
+}
+
+.carousel-track.debug {
+  border: 2px dashed blue;
+}
+
+.carousel-item.debug {
+  border: 1px dashed green;
+  opacity: 0.8;
+}
+
+/* ============================================================
+   CSS Variables for theming/customization
+   ============================================================ */
+
+:root {
+  /* Carousel dimensions and spacing */
+  --carousel-item-width: auto;
+  --carousel-item-height: 100%;
+  --carousel-gap: 2rem;
+  --carousel-padding-left: 2rem;
+  --carousel-padding-right: 2rem;
+  --carousel-padding-bottom: 1rem;
+
+  /* Colors (optional) */
+  --carousel-bg-color: transparent;
+  --carousel-border-color: transparent;
+
+  /* Animation timing */
+  --carousel-transition-duration: 300ms;
+  --carousel-transition-easing: ease-out;
+}
